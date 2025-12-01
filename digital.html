@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashpoint Digital Reels Bundle - Unlock Your Content</title>
+    <style>
+        /* --- GLOBAL STYLES & NEON DARK THEME --- */
+        :root {
+            --dark-bg: #11111a;
+            --neon-blue: #00e5ff;
+            --neon-purple: #9c27b0;
+            --text-light: #f4f4f4;
+            --text-muted: #aaaaaa;
+            --shadow-neon: 0 0 10px var(--neon-blue);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h1, h2, h3 {
+            color: var(--text-light);
+            font-weight: 700;
+        }
+        h1 { font-size: 3.5em; }
+        h2 { 
+            font-size: 2.5em; 
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        /* --- BUTTON STYLING (Razorpay Integration) --- */
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--dark-bg);
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-neon);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 20px var(--neon-blue);
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTION STYLES --- */
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            display: flex;
+            align-items: center;
+            min-height: 90vh;
+            text-align: center;
+            background: url('[attachment_0](attachment)') no-repeat center center/cover;
+        }
+        #hero h1 {
+            font-size: 4.5em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        #hero p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            color: var(--text-muted);
+        }
+        .price {
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        /* --- FEATURES/BENEFITS GRID --- */
+        #benefits .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .benefit-card {
+            background: #1e1e2d;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #2d2d40;
+            transition: transform 0.3s;
+        }
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+        }
+        .benefit-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        .benefit-card .icon {
+            color: var(--neon-blue);
+            font-size: 2em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* --- VIDEO CONTENT SECTION (Secure Unlock) --- */
+        #content {
+            text-align: center;
+        }
+        .content-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+        .content-list li {
+            padding: 15px 0;
+            border-bottom: 1px dashed #2d2d40;
+            font-size: 1.1em;
+        }
+        .content-list li:last-child {
+            border-bottom: none;
+        }
+        .content-list .status {
+            float: right;
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        /* Video Lock State */
+        .video-player {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto;
+            height: 450px; /* Placeholder aspect ratio */
+            background-color: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        #locked-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            text-align: center;
+            z-index: 10;
+        }
+        #locked-overlay .lock-icon {
+            font-size: 4em;
+            color: var(--neon-purple);
+            margin-bottom: 10px;
+        }
+        #locked-overlay p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        
+        /* --- TESTIMONIALS --- */
+        #testimonials .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .testimonial-card {
+            background: #1e1e2d;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 350px;
+            border-left: 5px solid var(--neon-blue);
+            font-style: italic;
+        }
+        .testimonial-card footer {
+            margin-top: 15px;
+            font-style: normal;
+            font-weight: bold;
+            color: var(--neon-blue);
+        }
+
+        /* --- FAQ SECTION (Collapsible) --- */
+        .faq-item {
+            border-bottom: 1px solid #2d2d40;
+            margin-bottom: 10px;
+        }
+        .faq-question {
+            background: #1e1e2d;
+            color: var(--text-light);
+            padding: 20px;
+            display: block;
+            width: 100%;
+            text-align: left;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background 0.3s;
+            position: relative;
+        }
+        .faq-question:hover {
+            background: #2d2d40;
+        }
+        .faq-question::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            font-size: 1.5em;
+            line-height: 1;
+            transition: transform 0.3s;
+        }
+        .faq-answer {
+            padding: 0 20px;
+            background: #11111a;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            color: var(--text-muted);
+        }
+        .faq-answer p {
+            padding: 15px 0;
+        }
+        /* Active state for FAQ */
+        .faq-item.active .faq-question::after {
+            content: '−';
+            transform: rotate(180deg);
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px; /* Adjust height based on content */
+        }
+        
+        /* --- FOOTER --- */
+        footer {
+            background: #0d0d15;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 2px solid var(--neon-purple);
+        }
+        footer .links a {
+            color: var(--neon-blue);
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer .links a:hover {
+            color: var(--neon-purple);
+        }
+        footer p {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <section id="hero" class="container">
+            <div>
+                <p style="text-transform: uppercase; letter-spacing: 3px;">Limited Time Offer</p>
+                <h1>Unlock the <span class="text-gradient">Flashpoint</span> Digital Reels Bundle</h1>
+                <p>Get instant, lifetime access to 100+ Premium Video Reels, ready for commercial and personal use.</p>
+                
+                <p class="price">₹99 <span style="font-size:0.6em; color: var(--text-muted); text-decoration: line-through;">₹499</span></p>
+
+                <button id="checkout-button" class="btn-primary">
+                    Buy & Unlock Videos Now
+                </button>
+            </div>
+        </section>
+
+        <section id="content" class="container">
+            <h2 class="text-gradient">What You Get Instantly</h2>
+            <p style="font-size: 1.2em; color: var(--text-muted);">Secure access to the full, high-quality video library after purchase.</p>
+            
+            <div class="video-player">
+                <div id="locked-overlay">
+                    <span class="lock-icon">🔒</span>
+                    <h3>Access Locked</h3>
+                    <p>Complete the ₹99 purchase to instantly stream all videos.</p>
+                    <button class="btn-primary" onclick="document.getElementById('checkout-button').click()">Unlock Access</button>
+                </div>
+                <iframe id="unlocked-video" 
+                    src="about:blank" 
+                    style="width:100%; height:100%; border:none; display:none;" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <ul class="content-list">
+                <li>Video Set 1: High-Impact Vertical Stories <span class="status">✔ Access Granted</span></li>
+                <li>Video Set 2: Cinematic Transitions Pack <span class="status">✔ Access Granted</span></li>
+                <li>Video Set 3: Viral Hook Templates <span class="status">✔ Access Granted</span></li>
+                <li>Bonus: Lifetime Access to Updates <span class="status">✔ Included</span></li>
+            </ul>
+        </section>
+
+        <section id="benefits" style="background-color: #0d0d15;">
+            <div class="container">
+                <h2 class="text-gradient">Why Choose Flashpoint?</h2>
+                <div class="grid">
+                    <div class="benefit-card">
+                        <span class="icon">🚀</span>
+                        <h3>Instant Unlock</h3>
+                        <p>Access the entire bundle immediately after successful payment. No waiting time.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <span class="icon">🔑</span>
+                        <h3>Lifetime Access</h3>
+                        <p>Pay once, keep the content forever. No recurring subscriptions or hidden fees.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <span class="icon">🔒</span>
+                        <h3>Secure & Private</h3>
+                        <p>Your payment data is safe with Razorpay. We only store transaction verification details.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <span class="icon">📱</span>
+                        <h3>Mobile Ready</h3>
+                        <p>Stream or download (where permitted) content perfectly optimized for mobile devices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="container">
+            <h2 class="text-gradient">Trusted by Creators</h2>
+            <div class="grid">
+                <div class="testimonial-card">
+                    "The quality is incredible for the price. Instantly elevated my social media game."
+                    <footer>— Priya S.</footer>
+                </div>
+                <div class="testimonial-card">
+                    "The checkout was fast, and the videos were immediately available. Seamless experience."
+                    <footer>— Rohan T.</footer>
+                </div>
+                <div class="testimonial-card">
+                    "Exactly what I needed for commercial projects. The license is straightforward."
+                    <footer>— Deepak V.</footer>
+                </div>
+            </div>
+        </section>
+
+        <section id="faqs" class="container">
+            <h2 class="text-gradient">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">Is the ₹99 price a one-time payment?</button>
+                    <div class="faq-answer">
+                        <p>Yes, the ₹99 price is a one-time fee for lifetime access to the current bundle and all future updates we add to it.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">What is the refund policy?</button>
+                    <div class="faq-answer">
+                        <p>As per our Terms of Use, because this is an instant-access digital product, all purchases are **final and non-refundable** once access has been granted.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Is the payment secure?</button>
+                    <div class="faq-answer">
+                        <p>Absolutely. All payments are processed securely by Razorpay, a trusted payment gateway. We do not store any sensitive financial details like your card number or OTP.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">How do I access the videos after payment?</button>
+                    <div class="faq-answer">
+                        <p>After successful payment, you will receive an email with your unique secure access link. The video content will be instantly unlocked on the completion screen.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="links">
+                <a href="#" onclick="showPolicy('privacy')">Privacy Policy</a>
+                <a href="#" onclick="showPolicy('terms')">Terms of Use</a>
+                <a href="mailto:helpdeskflashpoint@gmail.com">Contact Us: helpdeskflashpoint@gmail.com</a>
+            </div>
+            <p>&copy; 2025 Flashpoint Digital Reels Bundle. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="policy-modal" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 100;">
+        <div id="policy-content" style="background: #1e1e2d; max-width: 800px; margin: 5vh auto; padding: 30px; border-radius: 10px; overflow-y: auto; max-height: 90vh; position: relative;">
+            <button onclick="document.getElementById('policy-modal').style.display='none';" style="position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 2em; color: var(--neon-blue); cursor: pointer;">&times;</button>
+        </div>
+    </div>
+    
+    <div id="privacy-policy-html" style="display:none;">
+        <h2>Privacy Policy – Flashpoint Digital Reels Bundle</h2>
+        <p><strong>Effective Date:</strong> 01 December 2025 | <strong>Last Updated:</strong> 01 December 2025</p>
+        <p>Flashpoint Digital Reels Bundle (“we”, “our”, “us”) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, store, and protect your information when you purchase our digital reels bundle.</p>
+        <section>
+            <h3>Information We Collect</h3>
+            <p>We only collect the minimum information required to verify successful payment. This may include: Payment details such as **transaction ID**, **payment status**, and **buyer information** as provided by the payment gateway (e.g., Razorpay).</p>
+            <p><strong>We do not collect or store sensitive financial information like full card numbers, CVV, passwords, or OTP.</strong></p>
+        </section>
+        <section>
+            <h3>How We Use Your Information</h3>
+            <p>We use your data only for the following purposes: To verify and confirm your payment; To unlock access to purchased video/reel bundle; To provide support for any order-related issues.</p>
+            <p><strong>We do not use, share, sell, or rent your data for marketing or any other purpose.</strong></p>
+        </section>
+        <section>
+            <h3>Data Security</h3>
+            <p>We follow reasonable security standards to ensure your information remains safe and protected. All payment processing is securely handled through **Razorpay** or other trusted payment providers.</p>
+        </section>
+        <section>
+            <h3>Data Retention</h3>
+            <p>Your payment-related data is retained only as long as necessary to: Confirm transactions; Provide customer support. Once the purpose is fulfilled, the information may be deleted from our systems.</p>
+        </section>
+        <section>
+            <h3>Your Rights</h3>
+            <p>If you want to delete any stored information, you can request removal anytime by contacting us: 📧 Email: <a href="mailto:helpdeskflashpoint@gmail.com">helpdeskflashpoint@gmail.com</a></p>
+        </section>
+        <section>
+            <h3>Third-Party Services</h3>
+            <p>Our payment system is managed by third-party providers (such as Razorpay). Their privacy practices apply when you make a payment.</p>
+        </section>
+    </div>
+
+    <div id="terms-of-use-html" style="display:none;">
+        <h2>Terms of Use – Flashpoint Digital Reels Bundle</h2>
+        <p><strong>Effective Date:</strong> 01 December 2025 | <strong>Last Updated:</strong> 01 December 2025</p>
+        <p>Welcome to Flashpoint Digital Reels Bundle (“we”, “our”, “us”). By accessing or purchasing from our platform, you agree to follow the Terms of Use stated below.</p>
+        <section>
+            <h3>1. Acceptance of Terms</h3>
+            <p>By purchasing or accessing our digital products, you agree to these Terms of Use. If you do not agree, please do not proceed with the purchase or use our website.</p>
+        </section>
+        <section>
+            <h3>2. Digital Product Access</h3>
+            <p>You will receive access to the reels/video bundle only after **successful payment**. Access is limited to the buyer and **cannot be shared, resold, or redistributed**.</p>
+        </section>
+        <section>
+            <h3>3. Payment & Pricing</h3>
+            <p>The price of our reels bundle is **₹99 (Indian Rupees)**. All payments are processed securely using third-party payment gateways (e.g., Razorpay).</p>
+        </section>
+        <section>
+            <h3>4. No Refund Policy</h3>
+            <p>Since this is a digital product, **all purchases are final and non-refundable, once access is granted**.</p>
+        </section>
+        <section>
+            <h3>5. Intellectual Property Rights</h3>
+            <p>All videos/reels and digital content sold by us are protected by copyright laws. **You must not:** Reupload or redistribute the content; Sell or claim ownership of the content. Content is for personal and permitted commercial use only.</p>
+        </section>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        // --- JAVASCRIPT FOR LANDING PAGE INTERACTIVITY ---
+
+        // 1. FAQ Collapsible Logic
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.closest('.faq-item');
+                const answer = item.querySelector('.faq-answer');
+                
+                // Toggle active class on clicked item
+                const isActive = item.classList.contains('active');
+                
+                // Close all others
+                document.querySelectorAll('.faq-item.active').forEach(activeItem => {
+                    activeItem.classList.remove('active');
+                    activeItem.querySelector('.faq-answer').style.maxHeight = 0;
+                });
+
+                // Open current item if it was not active
+                if (!isActive) {
+                    item.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+
+        // 2. Policy Modal Display Logic
+        function showPolicy(type) {
+            const modal = document.getElementById('policy-modal');
+            const contentDiv = document.getElementById('policy-content');
+            
+            if (type === 'privacy') {
+                contentDiv.innerHTML = document.getElementById('privacy-policy-html').innerHTML;
+            } else if (type === 'terms') {
+                contentDiv.innerHTML = document.getElementById('terms-of-use-html').innerHTML;
+            }
+            
+            // Ensure close button is always present
+            contentDiv.innerHTML = `<button onclick="document.getElementById('policy-modal').style.display='none';" style="position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 2em; color: var(--neon-blue); cursor: pointer;">&times;</button>` + contentDiv.innerHTML;
+            
+            modal.style.display = 'block';
+        }
+
+        // --- PAYMENT LOGIC PLACEHOLDERS ---
+        
+        // IMPORTANT: The RAZORPAY_KEY_ID should be obtained from your Razorpay account.
+        // In a secure real-world app, the entire 'options' object (especially order_id and handler)
+        // must be generated and verified securely on the server (Node.js/Express) and NOT hardcoded here.
+
+        const RAZORPAY_KEY_ID = 'YOUR_RAZORPAY_KEY_ID'; // <--- REPLACE THIS
+        const PRODUCT_PRICE_PAISE = 9900; // ₹99 = 9900 paise
+
+        document.getElementById('checkout-button').onclick = function(e) {
+            e.preventDefault();
+            
+            // 1. Create Order ID on Server (Mandatory Security Step)
+            fetch('/api/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount: PRODUCT_PRICE_PAISE, currency: 'INR' }) 
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.orderId) {
+                    
+                    // 2. Initialize Razorpay Checkout
+                    const options = {
+                        "key": RAZORPAY_KEY_ID, 
+                        "amount": data.amount, 
+                        "currency": data.currency,
+                        "name": "Flashpoint Bundle",
+                        "description": "Premium Digital Reels",
+                        "order_id": data.orderId, 
+                        "handler": function (response) {
+                            
+                            // 3. Server-Side Payment Verification (Crucial Security Step)
+                            fetch('/api/verify-payment', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    razorpay_order_id: response.razorpay_order_id,
+                                    razorpay_payment_id: response.razorpay_payment_id,
+                                    razorpay_signature: response.razorpay_signature,
+                                    // Add payment contact info gathered by Razorpay here if needed for access email
+                                })
+                            })
+                            .then(res => res.json())
+                            .then(verificationData => {
+                                if (verificationData.success) {
+                                    alert('Payment Successful! Your secure video access is being prepared.');
+                                    // Immediately unlock videos on the current page
+                                    unlockVideos(); 
+                                    // Optionally redirect or show success message with email confirmation
+                                } else {
+                                    alert('Payment Verification Failed. Please contact support.');
+                                }
+                            });
+                        },
+                        "modal": {
+                            "ondismiss": function() {
+                                console.log('Checkout closed by user.');
+                            }
+                        }
+                    };
+                    
+                    const rzp = new Razorpay(options);
+                    rzp.open();
+                } else {
+                    alert('Could not create order. Please try again.');
+                }
+            })
+            .catch(error => {
+                console.error('Error creating order:', error);
+                alert('An error occurred during order creation.');
+            });
+        };
+        
+        // --- SECURE VIDEO UNLOCK FUNCTION ---
+        // This function simulates unlocking the content after server verification.
+        function unlockVideos() {
+            document.getElementById('locked-overlay').style.display = 'none';
+            const videoIframe = document.getElementById('unlocked-video');
+            
+            // IMPORTANT: This URL should be a **secure, time-limited, signed URL**
+            // generated by your backend (e.g., from AWS S3, Vimeo, or a signed Google Drive link) 
+            // for the user who just paid. Using a public embed link compromises security.
+            videoIframe.src = 'https://drive.google.com/file/d/1rm4OykDKIuD5RSWf_j2113wrUkSyu3tg/preview';
+            videoIframe.style.display = 'block';
+            
+            // Scroll to the content section
+            document.getElementById('content').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+    </script>
+</body>
+</html>
